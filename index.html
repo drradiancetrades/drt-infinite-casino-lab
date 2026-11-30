@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Infinite Casino Lab · DRT</title>
+<meta name="description" content="DRT Founding Members practice lab: read the room, size the bet, price the fear, and write the rules before the market runs 23 hours a day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm teacher at a trading desk; DRT elegant, education only
+   IDEA: the casino floor with the lights left on, and the rules card you carry onto it
+   PICTURE: a 24-hour week strip and live practice tools that answer as members type
+   COLOUR and TYPE: DRT navy, gold, beige; Cormorant Garamond + DM Sans
+   LAYOUT: thesis, then seven practice stations, then homework */
+:root{color-scheme:light dark;--bg:light-dark(#F7F5EF,#0E1A2E);--card:light-dark(#FFFFFF,#14243F);--ink:light-dark(#14213D,#F2EDE2);--mute:light-dark(#5C6680,#AEB8CB);--gold:light-dark(#8E6F2B,#D9B970);--beige:light-dark(#EFE8DA,#1B2D4D);--line:light-dark(#DDD4C2,#2A3E62);--navy:#14213D;--ok:light-dark(#2F6B4F,#7CC6A0);--warn:light-dark(#A2531E,#E9A06A);--bad:light-dark(#9B2C2C,#EE8A8A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.5vw,56px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--navy);color:#F2EDE2}.hero p{color:#D6D0C2;max-width:64ch}.hero .k{color:#D9B970}
+.k{color:var(--gold);font-weight:700;font-size:14px}.alt{background:var(--beige)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.nav a{color:#F2EDE2;border:1px solid #3B5078;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
+.nav a:hover,.nav a:focus-visible{border-color:#D9B970;outline:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;margin-top:22px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.lead{color:var(--mute);max-width:70ch;margin:8px 0 0}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;font:16px 'DM Sans',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+textarea{min-height:64px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.big{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(76px,11vw,128px);line-height:.9;color:var(--gold)}
+.res{display:flex;gap:22px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:12px}
+.res h3{font-size:28px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0}
+.nums div{background:var(--beige);border-radius:10px;padding:10px 12px}.nums b{font-size:24px;font-family:'Cormorant Garamond',serif;display:block;white-space:nowrap}.nums span{font-size:13px;color:var(--mute)}
+ul.chk{list-style:none;padding:0;margin:10px 0 0}ul.chk li{padding:8px 0 8px 30px;position:relative;border-top:1px solid var(--line)}
+ul.chk li::before{content:'';position:absolute;left:4px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--mute)}
+ul.chk li.y::before{background:var(--ok)}ul.chk li.n::before{background:var(--bad)}ul.chk li.w::before{background:var(--warn)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button,.chip{min-width:44px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px 'DM Sans';cursor:pointer;padding:0 10px}
+.seg button.on,.chip.on{background:var(--gold);border-color:var(--gold);color:#14213D}
+.lens{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}.lens small{display:block;color:var(--mute);font-size:13px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#14213D;font:700 15px 'DM Sans';cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.os{background:var(--beige);border-radius:12px;padding:16px;font-size:15px;white-space:pre-wrap}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.fig{position:relative;min-height:230px;margin-top:20px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.three div{border-top:2px solid #D9B970;padding-top:10px;color:#D6D0C2}.three b{color:#F2EDE2;font-family:'Cormorant Garamond',serif;font-size:30px;display:block}
+.cycle{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bar{height:10px;border-radius:9px;background:var(--beige);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:500}
+footer{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+<div class="k">DRT Founding Members · Practice lab · From the Nov 30, 2026 session</div>
+<h1 style="margin-top:10px">The Infinite Casino Lab</h1>
+<p>From Sunday, Dec 6, US stocks are scheduled to trade 23 hours a day, five days a week. The casino gets bigger, the lights stay on, and the fills get worse at night. You can’t close the casino. You can close your own doors: rules written in daylight, positions sized to your net worth, and algos doing the night shift.</p>
+<div class="fig" aria-label="Week strip: stocks from Dec 6 trade from 9 p.m. Sunday to 8 p.m. Friday with a nightly break; index futures trade Sunday 6 p.m. to Friday 5 p.m.; crypto never closes." role="img"><svg id="week"></svg></div>
+<div class="three">
+<div><b>~2× wider</b>Overnight stock spreads versus regular hours in research on nocturnal trading.</div>
+<div><b>25 to 30%</b>Share of micro index futures volume outside regular hours. Price moves at night; volume mostly doesn’t.</div>
+<div><b>2× volume</b>Bitcoin weekday versus weekend volume, while weekend volatility stays about 75% of weekday.</div>
+</div>
+<nav class="nav" aria-label="Practice stations"><a href="#room">1 · Read the room</a><a href="#cycle">2 · Name the feeling</a><a href="#shop">3 · The $1,000 decision</a><a href="#night">4 · Night-trade odds</a><a href="#iv">5 · Price the fear</a><a href="#grade">6 · Grade the idea</a><a href="#rules">7 · Your rules</a><a href="#homework">Homework</a></nav>
+</div></header>
+
+<section class="band" id="room"><div class="wrap">
+<div class="k">Station 1 · Applied sentiment</div>
+<h2>Read the room before you read the chart</h2>
+<p class="lead">Enter today’s numbers. Session values from Nov 30 are prefilled: VIX about 23 and the CNN Fear &amp; Greed Index at 33, up from single digits the week before.</p>
+<div class="grid">
+<div class="card"><div class="f2">
+<div><label for="vix">VIX now</label><input id="vix" type="number" step="0.01" value="23"></div>
+<div><label for="fg">Fear &amp; Greed (0 to 100)</label><input id="fg" type="number" value="33"></div>
+<div><label for="dd">SPY or QQQ % below high</label><input id="dd" type="number" step="0.1" value="6"></div>
+<div><label for="fund">Fundamentals of what you’d buy</label><select id="fund"><option value="1">Intact</option><option value="0">Breaking</option></select></div>
+<div><label for="event">Event risk this week</label><select id="event"><option value="1">Yes</option><option value="0">No</option></select></div>
+</div><p class="note">Week of Nov 30: Nvidia CEO hearings, payrolls Friday; Fed decision Wed Dec 9; 23/5 trading from Sun Dec 6.</p></div>
+<div class="card"><div class="res"><div><div class="k">Regime</div><h3 id="regime">…</h3></div></div>
+<p id="read" style="margin:0"></p>
+<div class="k" style="margin-top:14px">Fear-entry rule: all three, then it becomes a technical entry</div>
+<ul class="chk" id="rule"></ul></div>
+</div></div></section>
+
+<section class="band alt" id="cycle"><div class="wrap">
+<div class="k">Station 2 · Identity OS</div>
+<h2>Name the feeling, then name the pattern</h2>
+<p class="lead">Market cycles rhyme because people do. Pick where your gut is right now. Labeling the feeling is the first interruption.</p>
+<div class="grid">
+<div class="card"><div class="cycle" id="feel" role="group" aria-label="Feelings in the market cycle"></div>
+<div style="margin-top:14px"><label for="trig">What triggered it?</label><input id="trig" placeholder="Saw the Q’s rip 2% at the open"></div>
+<div><label for="urge">What do you want to do?</label><input id="urge" placeholder="Buy now before it leaves without me"></div>
+<button class="btn" type="button" id="logFeel" style="margin-top:12px">Log it</button></div>
+<div class="card"><div class="k">The pattern and the interruption</div><p id="feelRead" style="margin:8px 0 0">Pick a feeling.</p>
+<div class="k" style="margin-top:16px">My log (saved in this browser only)</div><ul class="chk" id="feelLog"></ul></div>
+</div></div></section>
+
+<section class="band" id="shop"><div class="wrap">
+<div class="k">Station 3 · Capital allocation</div>
+<h2>You get $1,000 this week. Where does it go, and why?</h2>
+<p class="lead">The Cyber Monday exercise. Split it, say which account it’s for, and the lab checks leverage, overlap, hedge weight and time horizon the way we did live.</p>
+<div class="grid">
+<div class="card">
+<div><label for="acct">Account</label><select id="acct"><option value="invest">Investing (years)</option><option value="trade">Trading (weeks)</option></select></div>
+<div class="f2" style="margin-top:8px">
+<div><label for="aIdx">Broad index ETF $</label><input id="aIdx" type="number" value="400"></div>
+<div><label for="aNdx">Nasdaq-100 ETF $</label><input id="aNdx" type="number" value="400"></div>
+<div><label for="aSingle">Single stock $</label><input id="aSingle" type="number" value="0"></div>
+<div><label for="aLev">Leveraged ETF $</label><input id="aLev" type="number" value="200"></div>
+<div><label for="aHedge">Hedge (put) $</label><input id="aHedge" type="number" value="0"></div>
+<div><label for="aCash">Cash $</label><input id="aCash" type="number" value="0"></div>
+</div>
+<div class="f2" style="margin-top:8px">
+<div><label for="hold">Days I’ll hold the leveraged part</label><input id="hold" type="number" value="45"></div>
+<div><label for="nw">This $1,000 as % of net worth</label><input id="nw" type="number" step="0.1" value="1"></div>
+<div><label for="stop">Written stop on each position?</label><select id="stop"><option value="1">Yes</option><option value="0">No</option></select></div>
+</div></div>
+<div class="card"><div class="nums"><div><b id="sTot">–</b><span>Total placed</span></div><div><b id="sLev">–</b><span>Leveraged share</span></div><div><b id="sHedge">–</b><span>Hedge share</span></div></div>
+<ul class="chk" id="shopOut"></ul></div>
+</div></div></section>
+
+<section class="band alt" id="night"><div class="wrap">
+<div class="k">Station 4 · Probability</div>
+<h2>Is a night trade worth staying up for?</h2>
+<p class="lead">Use your own journal numbers. Overnight spreads run about twice as wide, so the same idea earns less edge at 3 a.m.</p>
+<div class="grid">
+<div class="card"><div class="f2">
+<div><label for="pw">Win rate %</label><input id="pw" type="number" value="45"></div>
+<div><label for="aw">Average win $</label><input id="aw" type="number" value="300"></div>
+<div><label for="al">Average loss $</label><input id="al" type="number" value="200"></div>
+<div><label for="cd">Cost per round trip, day $</label><input id="cd" type="number" value="10"></div>
+<div><label for="cm">Night cost multiple</label><input id="cm" type="number" step="0.5" value="2"></div>
+<div><label for="tw">Trades a week</label><input id="tw" type="number" value="3"></div>
+</div></div>
+<div class="card"><div class="nums"><div><b id="evD">–</b><span>Expected value per trade, day</span></div><div><b id="evN">–</b><span>Per trade, night</span></div><div><b id="beN">–</b><span>Win rate to break even at night</span></div><div><b id="yr">–</b><span>Edge given up a year at night</span></div></div><p id="evRead" style="margin:8px 0 0"></p></div>
+</div></div></section>
+
+<section class="band" id="iv"><div class="wrap">
+<div class="k">Station 5 · Options and event risk</div>
+<h2>Price the fear: IV, IV rank, IV percentile</h2>
+<p class="lead">IV alone doesn’t say cheap or expensive. Compare it with its own year. The session example used TSM before the Nvidia hearings; enter any ticker’s numbers.</p>
+<div class="grid">
+<div class="card"><div class="f2">
+<div><label for="ivNow">IV now %</label><input id="ivNow" type="number" value="51"></div>
+<div><label for="ivHi">52-week IV high %</label><input id="ivHi" type="number" value="96"></div>
+<div><label for="ivLo">52-week IV low %</label><input id="ivLo" type="number" value="25"></div>
+<div><label for="ivPct">Days in the year with lower IV %</label><input id="ivPct" type="number" value="87"></div>
+<div><label for="who">I am a</label><select id="who"><option value="inv">Long-term investor who wants to own it</option><option value="trd">Trader playing the event</option></select></div>
+</div><p class="note">Example inputs are for teaching. Pull live values from your broker or Barchart.</p></div>
+<div class="card"><div class="nums"><div><b id="ivR">–</b><span>IV rank</span></div><div><b id="ivP">–</b><span>IV percentile</span></div><div><b id="ivB">–</b><span>Premium bias</span></div></div>
+<ul class="chk" id="ivOut"></ul></div>
+</div></div></section>
+
+<section class="band alt" id="grade"><div class="wrap">
+<div class="k">Station 6 · DRT Asymmetry Lens</div>
+<h2>Grade the idea, then the fit with you</h2>
+<p class="lead">Six questions, 0 to 2 each. Then the 3:1 gate and your own loss limit. 23/5 changes price action and gap risk, not the Lens score.</p>
+<div class="grid">
+<div class="card"><div class="f2">
+<div><label for="tk">Ticker</label><input id="tk" value="TSM"></div>
+<div><label for="px">Price now</label><input id="px" type="number" step="0.01"></div>
+<div><label for="tg">Target</label><input id="tg" type="number" step="0.01"></div>
+<div><label for="st">Cut level</label><input id="st" type="number" step="0.01"></div>
+<div><label for="pos">Position $</label><input id="pos" type="number" value="1000"></div>
+<div><label for="tol">Max loss I can sit through $</label><input id="tol" type="number" value="100"></div>
+</div><div class="lens" id="lens" style="margin-top:14px"></div></div>
+<div class="card"><div class="res"><div class="big" id="gL">–</div><div><div class="k">Grade</div><h3 id="gH">Enter price, target and cut</h3><div id="gA" style="color:var(--mute)"></div></div></div>
+<div class="nums"><div><b id="nS">–</b><span>Lens score</span></div><div><b id="nR">–</b><span>Reward to risk</span></div><div><b id="nZ">–</b><span>3:1 buy zone</span></div><div><b id="nL">–</b><span>Loss at cut</span></div></div>
+<ul class="chk" id="why"></ul></div>
+</div></div></section>
+
+<section class="band" id="rules"><div class="wrap">
+<div class="k">Station 7 · Wealth OS</div>
+<h2>Write your rules in daylight</h2>
+<p class="lead">Your bedtime rule, your net worth snapshot, and the one-page rules card you carry into 23/5. Saved in this browser only; copy it into your journal.</p>
+<div class="grid">
+<div class="card">
+<div><label for="bed">My bedtime rule</label><input id="bed" placeholder="No new positions after 8 p.m. unless planned in daylight; algos take the night"></div>
+<div><label for="pat">The pattern I’m interrupting</label><input id="pat" placeholder="Checking futures in bed and acting on it"></div>
+<div><label for="intr">My interruption</label><input id="intr" placeholder="Phone stays outside the bedroom; decide at 9 a.m."></div>
+<div class="f2" style="margin-top:8px">
+<div><label for="assets">Total assets $</label><input id="assets" type="number" value="250000"></div>
+<div><label for="liab">Total liabilities $</label><input id="liab" type="number" value="90000"></div>
+<div><label for="tradeAcct">Trading account $</label><input id="tradeAcct" type="number" value="15000"></div>
+<div><label for="lev">Of that, leveraged $</label><input id="lev" type="number" value="3000"></div>
+</div>
+<div><label for="broker">My broker’s overnight setting</label><select id="broker"><option>Not checked yet</option><option>Off</option><option>On, limit orders only</option><option>On</option></select></div>
+</div>
+<div class="card"><div class="nums"><div><b id="nwV">–</b><span>Net worth</span></div><div><b id="trP">–</b><span>Trading as % of net worth</span></div><div><b id="lvP">–</b><span>Leveraged as % of net worth</span></div></div>
+<div class="os" id="card"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" id="copy">Copy my rules card</button><span class="note" id="copied" role="status"></span></div>
+<ul class="chk" id="flags"></ul></div>
+</div></div></section>
+
+<section class="band alt" id="homework"><div class="wrap">
+<div class="k">Homework from Nov 30</div>
+<h2>Paper-trade the event, then journal it</h2>
+<p class="lead">Before and after the Nvidia hearings, take a weekly-expiry paper trade of each type on one chip or memory name (TSM, NVDA, AMD or DRAM). Screenshot price, IV, IV rank and the Greeks before and after.</p>
+<div class="card" style="margin-top:18px"><table class="stack"><thead><tr><th>Done</th><th>Paper trade</th><th>Bias</th><th>Before (price, IV, delta)</th><th>After</th></tr></thead><tbody id="pt"></tbody></table></div>
+<div class="card" style="margin-top:18px"><div class="k">Also due</div><ul class="chk">
+<li>Net worth snapshot: monthly, or at least quarterly. Know what share of it sits in trading.</li>
+<li>Write your bedtime rule and check your broker’s overnight setting before Sunday 9 p.m. ET.</li>
+<li>Watch where volume shows up in the first week of 23/5: evenings (5 to 8 p.m.), overnight, or still the 9:30 open. Log what you see.</li>
+<li>Rewatch the Nov 19 credit spread lesson if you missed it.</li>
+</ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Educational content only, not financial advice. Tickers, prices and examples are teaching cases, not recommendations. Options, futures, leveraged ETFs and crypto involve substantial risk of loss. Hypothetical figures are for practice and do not represent actual trading.</p>
+<p>Sources: 23/5 schedule from Databento and the NYSE Extended Hours Trading FAQ (no options in the overnight session at launch); overnight spreads from a 2026 AEA conference paper and Nasdaq research; micro futures volume from CME Group; Bitcoin volume from Kaiko via CryptoSlate and volatility from CME Group; Fed meeting Dec 8 to 9 from the Federal Reserve calendar.</p>
+<p>DR. RADIANCE TRADES · Trade with structure · <a href="https://drradiancetrades.com" style="color:var(--gold)">drradiancetrades.com</a></p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=id=>parseFloat($(id).value);
+const li=(c,t)=>`<li class="${c}">${t}</li>`;
+const money=v=>(v<0?'-$':'$')+Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:2});
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let regimeKey='fear';
+
+/* week strip */
+const week=$('week');
+function drawWeek(){
+ const W=week.clientWidth,H=week.clientHeight,lab=W<520?70:130,bw=(W-lab)/7,rh=Math.min(44,(H-40)/3-10),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ const x=h=>lab+h/24*bw;let s='';
+ days.forEach((d,i)=>s+=`<text x="${lab+bw*i+bw/2}" y="16" text-anchor="middle" font-size="13" fill="#AEB8CB">${W<520?d[0]:d}</text>`);
+ const rows=[['Stocks',[]],['Futures',[]],['Crypto',[[0,168,'#8FA3C9']]]];
+ for(let d=0;d<5;d++){const o=d*24;rows[0][1].push([o+21,o+24+4,'#8FA3C9'],[o+24+4,o+24+9.5,'#6D7FA6'],[o+24+9.5,o+24+16,'#D9B970'],[o+24+16,o+24+20,'#6D7FA6']);rows[1][1].push([o+18,o+24+17,'#6D7FA6'],[o+24+9.5,o+24+16,'#D9B970'])}
+ rows.forEach((r,j)=>{const y=30+j*(rh+12);s+=`<text x="0" y="${y+rh/2+5}" font-size="14" font-weight="700" fill="#F2EDE2">${r[0]}</text><rect x="${lab}" y="${y}" width="${W-lab}" height="${rh}" rx="6" fill="#1E2F52"/>`;r[1].forEach(([a,b,c])=>s+=`<rect x="${x(a).toFixed(1)}" y="${y}" width="${(x(b)-x(a)).toFixed(1)}" height="${rh}" fill="${c}"/>`)});
+ week.innerHTML=s;
+}
+new ResizeObserver(drawWeek).observe(week);
+
+/* 1 room */
+function room(){
+ const v=n('vix'),fg=n('fg'),dd=n('dd'),f=$('fund').value==='1',ev=$('event').value==='1';
+ let r;if(v<16){r='Calm: watch for complacency';regimeKey='calm'}else if(v<20){r='Normal';regimeKey='calm'}else if(v<30){r='Fear, cooling';regimeKey='fear'}else if(v<40){r='High fear';regimeKey='high'}else{r='Panic';regimeKey='panic'}
+ $('regime').textContent=r;
+ const p=[];
+ if(!isNaN(fg))p.push(fg<25?'Extreme fear on the Fear & Greed Index: the crowd is selling what it will want back.':fg<45?'Fear, but warming. The cheapest moment is usually already behind us; chasing the bounce is the trap.':fg<56?'Neutral.':'Greed: protection is cheaper now than it will be later.');
+ if(ev)p.push('Event risk this week: expect fear to rise into it, and option premiums with it.');
+ p.push('Buy insurance when fear is low, not when it’s high.');
+ $('read').textContent=p.join(' ');
+ const c1=dd>=10&&dd<=20,c2=v>30;
+ $('rule').innerHTML=li(c1?'y':'n',`Index down 10 to 20%: ${dd}%`)+li(c2?'y':'n',`VIX above 30: ${v}`)+li(f?'y':'n',`Fundamentals and sentiment intact: ${f?'yes':'no'}`)+li(c1&&c2&&f?'y':'w',c1&&c2&&f?'<b>All three pass.</b> Now it becomes a technical entry.':'<b>Not a fear entry today.</b> Contributions stay on autopilot; new money waits for the 3:1 gate or scales in small.');
+ grade();
+}
+['vix','fg','dd','fund','event'].forEach(k=>$(k).addEventListener('input',room));
+
+/* 2 cycle */
+const C=[['Disbelief','“This rally will fail like the others.”','Write the rule that would get you in, then follow the rule, not the feeling.'],['Hope','“Maybe it really is the bottom.”','Scale in small by plan. Hope is not a position size.'],['Optimism','“Okay, this is working.”','Check your trim rule before you need it.'],['Belief','“Time to get fully invested.”','Compare your exposure with your Wealth OS sleeves.'],['Thrill','“I should buy more, I’m smart.”','Freeze new adds for 24 hours. Review position weights.'],['Euphoria','“I’m a genius. Full port.”','Trim by rule. Euphoria is the top of most cycles.'],['Complacency','“It’s just a pullback.”','Re-read your cut rule. Is the thesis intact or just the hope?'],['Anxiety','“Why am I still down?”','Check size against your loss limit, not the P&L.'],['Denial','“My stocks are good companies, they’ll come back.”','Separate the business from the position. Thesis on a page.'],['Panic','“I have to get out now.”','No market orders. Close the app, read your rules, decide at the open.'],['Capitulation','“I’m never doing this again.”','This is where the fear-entry rule lives. Check its three conditions.'],['Anger','“The market is rigged.”','Name what you can control: size, sleep, rules, algos.'],['Depression','“I’m bad at this.”','Log the lesson, not the verdict. One decision at a time.']];
+let feel=-1,log=store.get('ic-feel',[]);
+$('feel').innerHTML=C.map((c,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${c[0]}</button>`).join('');
+$('feel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;feel=+b.dataset.i;[...$('feel').children].forEach((x,i)=>{x.classList.toggle('on',i===feel);x.setAttribute('aria-pressed',i===feel)});$('feelRead').innerHTML=`<b>${C[feel][0]}</b> sounds like ${esc(C[feel][1])}<br>Interruption: ${esc(C[feel][2])}`});
+function drawLog(){$('feelLog').innerHTML=log.length?log.slice(-6).reverse().map(l=>li('',`${esc(l.d)} · <b>${esc(l.f)}</b>${l.t?' · '+esc(l.t):''}${l.u?' → wanted to: '+esc(l.u):''}`)).join(''):li('','Nothing logged yet.')}
+$('logFeel').addEventListener('click',()=>{if(feel<0){$('feelRead').textContent='Pick a feeling first.';return}log.push({d:new Date().toLocaleString(),f:C[feel][0],t:$('trig').value.trim(),u:$('urge').value.trim()});store.set('ic-feel',log);drawLog()});
+drawLog();
+
+/* 3 shop */
+const SK=['aIdx','aNdx','aSingle','aLev','aHedge','aCash'];
+function shop(){
+ const v={};SK.forEach(k=>v[k]=Math.max(0,n(k)||0));const tot=SK.reduce((a,k)=>a+v[k],0),inv=$('acct').value==='invest',hold=n('hold'),nw=n('nw');
+ const pl=tot?v.aLev/tot*100:0,ph=tot?v.aHedge/tot*100:0;
+ $('sTot').textContent=money(tot);$('sLev').textContent=pl.toFixed(0)+'%';$('sHedge').textContent=ph.toFixed(0)+'%';
+ const o=[];
+ if(Math.round(tot)!==1000)o.push(['n',`You placed ${money(tot)}, not $1,000.`]);
+ if(pl>10)o.push(['w',`Leveraged ETFs are ${pl.toFixed(0)}% of the money. The cap we discussed is 10%: leverage magnifies drawdowns and resets daily.`]);else if(pl>0)o.push(['y',`Leverage at ${pl.toFixed(0)}%, inside a 10% cap.`]);
+ if(v.aLev>0&&hold>63)o.push(['w',`Holding leveraged ETFs ${hold} days. Daily resets make returns drift in choppy markets; keep the window short and written.`]);
+ if(v.aLev>0&&inv)o.push(['w','Leveraged ETFs in an investing account: they are built for short holding periods.']);
+ if(v.aIdx>0&&v.aNdx>0)o.push(['w','Broad index plus Nasdaq-100: real overlap in the biggest names. Is that by design, or two bets on the same thing?']);
+ if(ph>15)o.push(['w',`The hedge is ${ph.toFixed(0)}% of a small account. A short-dated put can go to zero; is it fear, a hedge or a short?`]);
+ if(v.aSingle>0&&inv)o.push(['w','Single stock for years: concentrated risk. Write the thesis and what would break it.']);
+ if($('stop').value==='0')o.push(['n','No written stop. Every position gets a cut level before entry.']);
+ if(!isNaN(nw))o.push([nw>5?'w':'y',`This decision is ${nw}% of your net worth.${nw>5?' That is large for one week of shopping.':''}`]);
+ if(v.aIdx>0||v.aNdx>0)o.push(['y','An index anchor: the core that lets the rest of the plan breathe.']);
+ $('shopOut').innerHTML=o.map(x=>li(x[0],esc(x[1]))).join('');
+}
+[...SK,'acct','hold','nw','stop'].forEach(k=>$(k).addEventListener('input',shop));
+
+/* 4 night */
+function ev(){
+ const p=n('pw')/100,w=n('aw'),l=n('al'),c=n('cd'),m=n('cm'),t=n('tw');if([p,w,l,c,m,t].some(isNaN))return;
+ const d=p*w-(1-p)*l-c,nn=p*w-(1-p)*l-c*m,be=(l+c*m)/(w+l);
+ $('evD').textContent=money(d);$('evN').textContent=money(nn);$('beN').textContent=(be*100).toFixed(1)+'%';$('yr').textContent=money((d-nn)*t*52);
+ $('evRead').textContent=d<=0?'No edge even in daylight. Time of day won’t fix it.':nn<=0?`The edge disappears at night: you’d need ${(be*100).toFixed(1)}% wins and you have ${(p*100).toFixed(0)}%.`:`Night keeps ${Math.round(nn/d*100)}% of the daytime edge. Let an algo or a limit order work the night.`;
+}
+['pw','aw','al','cd','cm','tw'].forEach(k=>$(k).addEventListener('input',ev));
+
+/* 5 iv */
+function iv(){
+ const now=n('ivNow'),hi=n('ivHi'),lo=n('ivLo'),pc=n('ivPct'),inv=$('who').value==='inv';
+ if([now,hi,lo].some(isNaN)||hi<=lo)return;
+ const r=Math.max(0,Math.min(100,(now-lo)/(hi-lo)*100));
+ $('ivR').textContent=r.toFixed(0);$('ivP').textContent=isNaN(pc)?'–':pc.toFixed(0);
+ const rich=(r>=50)||(pc>=70);$('ivB').textContent=rich?'Sellers':'Buyers';
+ const o=[['',`IV rank ${r.toFixed(0)}: today sits ${r.toFixed(0)}% of the way from the year’s low IV to its high.`]];
+ if(!isNaN(pc))o.push(['',`IV percentile ${pc.toFixed(0)}: ${pc.toFixed(0)}% of the year’s days were calmer than today.`]);
+ if(rich){o.push(['w','Premiums are rich. Sellers get paid more because the risk is higher, often an event.']);
+  o.push(inv?['y','As an investor who wants to own it at a lower price, a cash-secured put lets the event pay you, if you accept assignment at your strike.']:['w','As a trader, buying options here means paying up for fear. Consider a defined-risk spread instead of a naked buy.'])}
+ else{o.push(['y','Premiums are cheap relative to the year. Buyers of protection or direction pay less.'])}
+ o.push(['n','23/5 changes this: the stock can gap overnight while its options can’t trade until the morning.']);
+ $('ivOut').innerHTML=o.map(x=>li(x[0],esc(x[1]))).join('');
+}
+['ivNow','ivHi','ivLo','ivPct','who'].forEach(k=>$(k).addEventListener('input',iv));
+
+/* 6 grade */
+const Q=[['Hunt','On our list for a reason, not a headline'],['Understand','How it makes money, in two sentences'],['Quality','Margins, balance sheet, moat'],['Survive','A bad two years? A 0 fails the idea'],['Price','Fair against its own history'],['Pitch','Defend it in 60 seconds']];
+let L=store.get('ic-lens',[2,2,2,1,1,1]);
+function drawLens(){$('lens').innerHTML=Q.map((q,i)=>`<div>${q[0]}<small>${q[1]}</small></div><div class="seg" role="group" aria-label="${q[0]}">${[0,1,2].map(v=>`<button type="button" data-i="${i}" data-v="${v}" class="${L[i]===v?'on':''}" aria-pressed="${L[i]===v}">${v}</button>`).join('')}</div>`).join('')}
+$('lens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L[+b.dataset.i]=+b.dataset.v;store.set('ic-lens',L);drawLens();grade()});
+function grade(){
+ const px=n('px'),tg=n('tg'),st=n('st'),pos=n('pos'),tol=n('tol'),sc=L.reduce((a,b)=>a+b,0),tk=$('tk').value.trim().toUpperCase()||'Idea';
+ $('nS').textContent=sc+' / 12';const why=[];
+ if(!(px>0&&tg>px&&st<px&&st>0)){$('gL').textContent='–';$('gH').textContent='Enter price, target and cut';$('gA').textContent='Target above price, cut below it.';['nR','nZ','nL'].forEach(i=>$(i).textContent='–');$('why').innerHTML='';return}
+ const rr=(tg-px)/(px-st),z=(tg+3*st)/4,loss=pos/px*(px-st);
+ $('nR').textContent=rr.toFixed(2)+' : 1';$('nZ').textContent=money(+z.toFixed(2));$('nL').textContent=money(Math.round(loss));
+ let g;
+ if(L[3]===0){g='F';why.push(['n','Survive scored 0. The idea fails before price matters.'])}
+ else if(sc<6){g='F';why.push(['n',`Lens ${sc}/12: not on the list yet.`])}
+ else if(sc<8){g='D';why.push(['w',`Lens ${sc}/12: watch only.`])}
+ else if(rr<3){g='C';why.push(['w',`Quality passes but reward to risk is ${rr.toFixed(2)}:1. Wait for ${money(+z.toFixed(2))} and set an alert.`])}
+ else if(sc>=10){g='A';why.push(['y',`Lens ${sc}/12 and ${rr.toFixed(2)}:1 clears the gate.`])}
+ else{g='B';why.push(['y',`Lens ${sc}/12 and ${rr.toFixed(2)}:1 clears the gate.`])}
+ if(regimeKey==='calm'&&'AB'.includes(g)){g='ABCDF'['ABCDF'.indexOf(g)+1];why.push(['w','Calm tape: one grade lower, because complacency is when size creeps up.'])}
+ if(regimeKey==='fear')why.push(['w','Fear is cooling, not peaking: let the level come to you.']);
+ if(loss>tol){if('AB'.includes(g))g='C';why.push(['n',`A move to the cut loses ${money(Math.round(loss))}, over your ${money(tol)} limit. Shrink to about ${money(Math.round(tol/(px-st)*px))}.`])}else why.push(['y',`Loss at the cut fits your ${money(tol)} limit.`]);
+ why.push(['','From Dec 6, price can gap overnight past your cut. Size for the gap, not just the stop.']);
+ $('gL').textContent=g;$('gH').textContent=tk+' · '+{A:'High conviction',B:'Good, size modestly',C:'Right idea, wrong price or size',D:'Not yet',F:'No'}[g];
+ $('gA').textContent={A:'Thesis on a page, then enter by plan.',B:'Smaller size, thesis on a page first.',C:`Watchlist. Alert at ${money(+z.toFixed(2))}.`,D:'Research more.',F:'Pass.'}[g];
+ $('why').innerHTML=why.map(x=>li(x[0],esc(x[1]))).join('');
+}
+['px','tg','st','pos','tol','tk'].forEach(k=>$(k).addEventListener('input',grade));
+
+/* 7 rules */
+const RF=['bed','pat','intr','assets','liab','tradeAcct','lev','broker'];
+const saved=store.get('ic-rules',{});RF.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]});
+function rules(){
+ const v={};RF.forEach(k=>v[k]=$(k).value);store.set('ic-rules',v);
+ const nw=(+v.assets||0)-(+v.liab||0),tp=nw>0?(+v.tradeAcct||0)/nw*100:0,lp=nw>0?(+v.lev||0)/nw*100:0;
+ $('nwV').textContent=money(nw);$('trP').textContent=tp.toFixed(1)+'%';$('lvP').textContent=lp.toFixed(1)+'%';
+ const t=x=>x.trim()||'(not written yet)';
+ $('card').textContent=`MY 23/5 RULES CARD\nBedtime rule: ${t(v.bed)}\nPattern I interrupt: ${t(v.pat)}\nMy interruption: ${t(v.intr)}\nBroker overnight setting: ${v.broker}\nNet worth: ${money(nw)} · Trading ${tp.toFixed(1)}% · Leveraged ${lp.toFixed(1)}%\nOrders at night: limit only, half size or less\nNew money only when: the fear-entry rule passes, or the idea grades B or better at 3:1`;
+ const f=[];
+ if(!v.bed.trim())f.push(['n','No bedtime rule yet.']);
+ if(v.broker==='Not checked yet')f.push(['w','Check your broker’s overnight setting before Sunday 9 p.m. ET.']);
+ if(v.broker==='On')f.push(['w','Overnight trading is on. For long-term accounts, consider turning it off.']);
+ if(nw<=0)f.push(['w','Enter assets and liabilities to see your net worth.']);
+ if(lp>5)f.push(['w',`Leveraged money is ${lp.toFixed(1)}% of net worth. Is that a decision or a drift?`]);
+ if(!f.length)f.push(['y','Rules card complete. Copy it into your journal.']);
+ $('flags').innerHTML=f.map(x=>li(x[0],esc(x[1]))).join('');
+}
+RF.forEach(k=>$(k).addEventListener('input',rules));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('card').textContent);$('copied').textContent='Copied.'}catch(e){$('copied').textContent='Copy was blocked. Select the text and copy it.'}});
+
+/* homework */
+const PT=[['Sell a put (cash-secured)','Bullish, paid by fear'],['Buy a put','Bearish or hedge'],['Debit spread','Directional, defined risk'],['Credit spread','Income, defined risk'],['Buy a call','Bullish, paid for direction']];
+let pt=store.get('ic-pt',{});
+$('pt').innerHTML=PT.map((p,i)=>{const s=pt[i]||{};return `<tr><td><input type="checkbox" id="pd${i}" ${s.d?'checked':''} aria-label="Done" style="width:22px;min-height:22px"></td><td><b>${p[0]}</b></td><td>${p[1]}</td><td><input id="pb${i}" value="${esc(s.b||'')}" aria-label="Before"></td><td><input id="pa${i}" value="${esc(s.a||'')}" aria-label="After"></td></tr>`}).join('');
+const savePt=e=>{const m=e.target.id.match(/^p([dba])(\d)$/);if(!m)return;const i=m[2];pt[i]={d:$('pd'+i).checked,b:$('pb'+i).value,a:$('pa'+i).value};store.set('ic-pt',pt)};
+$('pt').addEventListener('input',savePt);$('pt').addEventListener('change',savePt);
+
+drawLens();room();shop();ev();iv();rules();
+}
+</script>
+</body>
+</html>
